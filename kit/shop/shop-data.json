@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "name": "Riverside Barber Co.",
+  "kind": "barbershop",
+  "tagline": "Sharp Cuts. Chattanooga Style.",
+  "intro": "Classic fades, beard trims and hot towel shaves. Walk in, or send us a booking request in 30 seconds.",
+  "city": "Chattanooga, TN",
+  "address": "123 Main St, Chattanooga, TN",
+  "addressNote": "Free parking out back.",
+  "phone": "(423) 555-0123",
+  "email": "book@riversidebarber.example",
+  "footerNote": "Demo site: sample business, prices and hours for illustration only.",
+  "timeZone": "America/New_York",
+  "hours": {
+    "mon": {
+      "open": "09:00",
+      "close": "19:00"
+    },
+    "tue": {
+      "open": "09:00",
+      "close": "19:00"
+    },
+    "wed": {
+      "open": "09:00",
+      "close": "19:00"
+    },
+    "thu": {
+      "open": "09:00",
+      "close": "19:00"
+    },
+    "fri": {
+      "open": "09:00",
+      "close": "19:00"
+    },
+    "sat": {
+      "open": "08:00",
+      "close": "17:00"
+    },
+    "sun": null
+  },
+  "exceptions": [
+    {
+      "date": "2026-12-20",
+      "open": "10:00",
+      "close": "16:00",
+      "note": "Holiday Sunday: open for the season"
+    },
+    {
+      "date": "2026-12-24",
+      "open": "09:00",
+      "close": "14:00",
+      "note": "Christmas Eve: closing early"
+    },
+    {
+      "date": "2026-12-25",
+      "closed": true,
+      "note": "Christmas Day"
+    },
+    {
+      "date": "2026-12-26",
+      "closed": true,
+      "note": "Day after Christmas"
+    },
+    {
+      "date": "2027-01-01",
+      "closed": true,
+      "note": "New Year's Day"
+    }
+  ],
+  "services": [
+    {
+      "name": "Haircut",
+      "price": 30,
+      "minutes": 30,
+      "note": "Cut, style and hot towel finish."
+    },
+    {
+      "name": "Skin Fade",
+      "price": 35,
+      "minutes": 45,
+      "note": "Clean fade, any length on top."
+    },
+    {
+      "name": "Beard Trim",
+      "price": 20,
+      "minutes": 20,
+      "note": "Shape-up, line-up and oil."
+    },
+    {
+      "name": "Hot Towel Shave",
+      "price": 40,
+      "minutes": 40,
+      "note": "Straight razor, the old-school way."
+    },
+    {
+      "name": "Cut + Beard",
+      "price": 45,
+      "minutes": 50,
+      "note": "The full package."
+    },
+    {
+      "name": "Kids Cut",
+      "price": 22,
+      "minutes": 25,
+      "note": "Ages 12 and under."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you take walk-ins?",
+      "a": "Yes, whenever a chair is free. A booking request gets you a set time."
+    },
+    {
+      "q": "Do I pay ahead?",
+      "a": "No. You pay at the shop, by card or cash. We take no deposits."
+    },
+    {
+      "q": "Where do I park?",
+      "a": "Free parking out back."
+    },
+    {
+      "q": "Do you cut kids' hair?",
+      "a": "Yes. The Kids Cut is for ages 12 and under."
+    }
+  ],
+  "policies": [
+    "Please arrive 5 minutes before your time.",
+    "If you are more than 15 minutes late, we may move you to the next free chair.",
+    "To cancel or change a booking, call us at least 12 hours ahead. There is no fee."
+  ],
+  "notOffered": [
+    "Hair colour, perms or other chemical treatments",
+    "Braids or extensions",
+    "Home visits",
+    "Gift cards"
+  ],
+  "booking": {
+    "method": "email",
+    "maxDaysAhead": 60,
+    "minNoticeMinutes": 60,
+    "cancelNote": "Call at least 12 hours ahead to cancel or change. No fee."
+  },
+  "brand": {
+    "ink": "#141414",
+    "paper": "#f6f1e9",
+    "accent": "#c8963e",
+    "muted": "#6b6458",
+    "card": "#ffffff",
+    "headingFont": "Oswald",
+    "bodyFont": "Inter"
+  },
+  "hero": {
+    "photo": null,
+    "alt": ""
+  },
+  "agent": {
+    "sampleQueries": [
+      "How much is a skin fade, and how long does it take?",
+      "Are you open this Saturday at 4:30 pm for a haircut?",
+      "I'd like a beard trim next Tuesday at 10 am. I'm Sam Lee, sam@example.com.",
+      "Can I pay a deposit online and see which barber is free right now?"
+    ]
+  }
+}

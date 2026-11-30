@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Services, prices, opening hours and booking requests, with an assistant that answers from the shop's own data.">
+    <title>Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="logo" id="brand-name" href="#top">Shop</a>
+        <nav aria-label="Main navigation" class="nav">
+          <a href="#services">Services</a>
+          <a href="#visit">Hours</a>
+          <a href="#assistant">Ask us</a>
+        </nav>
+        <a class="btn" id="nav-book" href="#book">Book</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 id="hero-title">Welcome</h1>
+          <p class="hero-intro" id="hero-intro"></p>
+          <p class="badge" id="open-now" role="status"></p>
+          <div class="hero-actions">
+            <a class="btn" id="hero-book" href="#book">Request a booking</a>
+            <a class="btn ghost" id="hero-call" href="#visit">Call</a>
+          </div>
+          <noscript><p>Please enable JavaScript to see our services, hours and booking form.</p></noscript>
+        </div>
+      </section>
+
+      <section id="services" aria-labelledby="services-heading">
+        <div class="wrap">
+          <h2 id="services-heading">Services</h2>
+          <p class="sub">Simple prices. No surprises.</p>
+          <ul class="grid" id="services-list"></ul>
+        </div>
+      </section>
+
+      <section class="dark" id="visit" aria-labelledby="visit-heading">
+        <div class="wrap info">
+          <div>
+            <h2 id="visit-heading">Hours</h2>
+            <table class="hours">
+              <caption class="sr-only">Opening hours by weekday</caption>
+              <tbody id="hours-rows"></tbody>
+            </table>
+            <div id="exceptions" hidden>
+              <h3>Special dates</h3>
+              <ul class="plain" id="exceptions-list"></ul>
+            </div>
+          </div>
+          <div class="find">
+            <h2>Find us</h2>
+            <p class="address" id="address"></p>
+            <p id="address-note"></p>
+            <p class="contact">
+              <a id="contact-phone" href="#visit"></a>
+              <a id="contact-email" href="#visit"></a>
+            </p>
+            <a class="btn ghost" id="directions" href="#visit" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="book" aria-labelledby="book-heading">
+        <div class="wrap narrow">
+          <h2 id="book-heading">Request a booking</h2>
+          <p class="sub" id="booking-intro">Pick a service and a time. Your own email app opens with the request, ready to send. We reply to confirm.</p>
+          <p id="booking-closed" hidden>We don't take booking requests online. Please call us.</p>
+          <form id="booking-form" class="booking" novalidate>
+            <label for="booking-service" id="booking-service-label">Service</label>
+            <select id="booking-service" required></select>
+            <div class="row">
+              <div>
+                <label for="booking-date">Date</label>
+                <input id="booking-date" type="date" required>
+              </div>
+              <div>
+                <label for="booking-time">Time</label>
+                <input id="booking-time" type="time" step="300" required>
+              </div>
+            </div>
+            <p class="hint" id="booking-hours-hint" aria-live="polite"></p>
+            <label for="booking-name">Your name</label>
+            <input id="booking-name" type="text" maxlength="80" autocomplete="name" required>
+            <label for="booking-contact">Email or phone for our reply</label>
+            <input id="booking-contact" type="text" maxlength="120" autocomplete="email" required>
+            <label for="booking-note">Note (optional)</label>
+            <textarea id="booking-note" maxlength="300" rows="2"></textarea>
+            <p class="error" id="booking-error" role="alert" hidden></p>
+            <button type="submit" class="btn dark-btn" id="booking-submit">Draft my request email</button>
+            <p class="hint" id="booking-cancel-note"></p>
+          </form>
+          <div class="receipt" id="booking-receipt" hidden>
+            <h3 id="receipt-heading" tabindex="-1">Booking request drafted, not yet confirmed</h3>
+            <p id="receipt-summary"></p>
+            <p>Send the email from your email app. The shop replies to confirm your time.</p>
+            <a class="btn dark-btn" id="receipt-link" href="#book">Open the email</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-heading">
+        <div class="wrap narrow">
+          <h2 id="faq-heading">Good to know</h2>
+          <div id="faq-list"></div>
+          <div class="two-col">
+            <div>
+              <h3>Policies</h3>
+              <ul class="plain" id="policies-list"></ul>
+            </div>
+            <div id="not-offered">
+              <h3>Not offered</h3>
+              <ul class="plain" id="not-offered-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="wrap">
+          <h2 id="assistant-heading">Ask <span id="assistant-shop-name">us</span></h2>
+          <p class="sub">Ask about services, prices and hours, check if we're open at a time, or have the assistant draft your request.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><span id="footer-name">Shop</span> · <span id="footer-note">Built with Main Street Kit.</span></p>
+    </footer>
+  </body>
+</html>

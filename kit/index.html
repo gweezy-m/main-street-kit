@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Main Street Kit: give your shop a website that AI assistants can use. Two minutes, no code, free.">
+    <title>Main Street Kit</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318222f'/%3E%3Cpath d='M7 14 16 7l9 7v11H7z' fill='%23f2a541'/%3E%3Crect x='13' y='18' width='6' height='7' fill='%2318222f'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="kit.css">
+    <script type="module" src="kit.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Main Street Kit</a>
+        <nav class="top-nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#build" class="pill small">Start building</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">For barbers, cafés, lawn crews, handymen</p>
+            <h1>Give your shop a website <em>AI assistants</em> can use.</h1>
+            <p class="lede">2 minutes, no code, free. Your page answers "are you open Saturday?", "how much is a fade?" and drafts bookings, for visitors and for their AI assistants.</p>
+            <div class="hero-cta">
+              <a class="pill" href="#build">Start building</a>
+              <button type="button" class="pill ghost" id="hero-example">Try an example</button>
+            </div>
+          </div>
+          <ol class="steps" id="how" aria-label="How it works">
+            <li><span>1</span><div><b>Fill in your shop</b><p>Hours, services, prices, a few FAQs.</p></div></li>
+            <li><span>2</span><div><b>See it live</b><p>Your real page, and its assistant answering from your data.</p></div></li>
+            <li><span>3</span><div><b>Download and drop it online</b><p>One zip. Free hosting. Agent-ready by the open spec.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="builder" id="build" aria-labelledby="build-heading">
+        <div class="wrap">
+          <div class="builder-head">
+            <h2 id="build-heading">Build your site</h2>
+            <div class="examples" role="group" aria-label="Try an example">
+              <span>Try an example:</span>
+              <div id="example-buttons" class="chips"></div>
+            </div>
+          </div>
+          <div class="builder-grid">
+            <div class="form-col">
+              <ol class="stepper" id="stepper" aria-label="Steps"></ol>
+              <form id="wizard" class="card" novalidate autocomplete="off">
+                <div id="step-body"></div>
+                <div class="step-nav">
+                  <button type="button" class="pill ghost" id="step-back">Back</button>
+                  <span class="saved" id="saved" aria-live="polite"></span>
+                  <button type="button" class="pill" id="step-next">Next</button>
+                </div>
+              </form>
+            </div>
+            <aside class="preview-col" id="preview" aria-label="Preview">
+              <div class="preview-card">
+                <div class="tabs" role="tablist">
+                  <button type="button" role="tab" id="tab-site" aria-selected="true">Your site</button>
+                  <button type="button" role="tab" id="tab-chat" aria-selected="false">Test the assistant</button>
+                </div>
+                <div id="panel-site" class="panel" role="tabpanel" aria-labelledby="tab-site">
+                  <div class="browser-bar"><span></span><span></span><span></span><b id="preview-url">your-shop.pages.dev</b></div>
+                  <iframe id="preview-frame" title="Live preview of your site"></iframe>
+                </div>
+                <div id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tab-chat" hidden>
+                  <div class="demo-banner" id="demo-banner">
+                    <b>Demo mode: scripted answers, no AI.</b>
+                    <span>The tools and the booking dialog are your site's real ones. No key needed.</span>
+                    <button type="button" class="link" id="use-key">Use your own key</button>
+                  </div>
+                  <div class="demo-banner key" id="key-banner" hidden>
+                    <b>Using your own AI key.</b>
+                    <span>Open "AI model settings" under the chat and add a key. Your messages then go to that AI provider; the key stays in this browser.</span>
+                    <button type="button" class="link" id="use-demo">Back to demo mode</button>
+                  </div>
+                  <div class="chips" id="sample-chips" aria-label="Questions to try"></div>
+                  <iframe id="chat-frame" title="Your site's assistant"></iframe>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a class="pill amber jump" href="#preview" id="jump-preview">See preview</a>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>Main Street Kit · an entry for the Open Agentic Web Challenge. Built on the open <a href="https://github.com/cognizant-ai-labs/agentic-web" rel="noopener">agentic web</a> spec and its browser runtime. Your shop details stay in this browser. Nothing is uploaded until you host the zip yourself.</p>
+        <p class="foot-links">Your shop can be asked by concierges like <a id="hub-link" href="https://mainstreetkit-hub.netlify.app/">Ask Chattanooga</a>. · <a href="https://github.com/gweezy-m/main-street-kit" rel="noopener">Source &amp; licence (MIT)</a> · <a href="https://github.com/gweezy-m/main-street-kit/tree/main/shop-template" rel="noopener">Fork the shop template</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

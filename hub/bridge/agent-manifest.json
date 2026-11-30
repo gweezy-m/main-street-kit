@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "ask_chattanooga"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

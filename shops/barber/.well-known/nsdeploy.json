@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "riverside_barber_co",
+      "front_man": "riverside_barber_co_assistant",
+      "aliases": [
+        "riverside_barber_co",
+        "riverside_barber_co_assistant"
+      ],
+      "url": "riverside_barber_co"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "name": "Fern & Field Landscaping",
+  "kind": "landscaping company",
+  "tagline": "Yards that feel alive.",
+  "intro": "Mowing, planting and garden care for busy Chattanooga homes. You enjoy the yard, we do the work.",
+  "city": "Chattanooga, TN",
+  "address": "2100 Hixson Pike, Chattanooga, TN",
+  "addressNote": "Office visits by appointment. We come to you.",
+  "phone": "(423) 555-0147",
+  "email": "hello@fernandfield.example",
+  "footerNote": "Demo site: sample business, prices and hours for illustration only.",
+  "timeZone": "America/New_York",
+  "hours": {
+    "mon": {
+      "open": "07:00",
+      "close": "17:00"
+    },
+    "tue": {
+      "open": "07:00",
+      "close": "17:00"
+    },
+    "wed": {
+      "open": "07:00",
+      "close": "17:00"
+    },
+    "thu": {
+      "open": "07:00",
+      "close": "17:00"
+    },
+    "fri": {
+      "open": "07:00",
+      "close": "17:00"
+    },
+    "sat": {
+      "open": "08:00",
+      "close": "12:00"
+    },
+    "sun": null
+  },
+  "exceptions": [
+    {
+      "date": "2026-12-24",
+      "open": "09:00",
+      "close": "14:00",
+      "note": "Christmas Eve: closing early"
+    },
+    {
+      "date": "2026-12-25",
+      "closed": true,
+      "note": "Christmas Day"
+    },
+    {
+      "date": "2027-01-01",
+      "closed": true,
+      "note": "New Year's Day"
+    }
+  ],
+  "services": [
+    {
+      "name": "Free quote visit",
+      "price": 0,
+      "minutes": 30,
+      "note": "We walk the yard with you and send a written price."
+    },
+    {
+      "name": "Lawn mowing",
+      "price": 40,
+      "priceFrom": true,
+      "minutes": 60,
+      "note": "Clean cuts, crisp edges, clippings cleared away."
+    },
+    {
+      "name": "Garden care",
+      "price": 60,
+      "priceFrom": true,
+      "minutes": 90,
+      "note": "Weeding, mulching and pruning, weekly or monthly."
+    },
+    {
+      "name": "Planting",
+      "price": 150,
+      "priceFrom": true,
+      "minutes": 180,
+      "note": "Flower beds, shrubs and trees picked for Tennessee weather."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which areas do you serve?",
+      "a": "Chattanooga, Hixson, Red Bank and Signal Mountain."
+    },
+    {
+      "q": "How fast do I get a quote?",
+      "a": "Usually within a day of the visit."
+    },
+    {
+      "q": "Do you haul away clippings?",
+      "a": "Yes, every visit, at no extra charge."
+    }
+  ],
+  "policies": [
+    "Prices marked \"From\" are confirmed in a written quote before we start.",
+    "Rain days move to the next free day. We let you know the evening before.",
+    "Pay by card or check after each visit."
+  ],
+  "notOffered": [
+    "Tree removal over 20 feet",
+    "Irrigation installs",
+    "Snow removal"
+  ],
+  "booking": {
+    "method": "email",
+    "maxDaysAhead": 45,
+    "minNoticeMinutes": 1440,
+    "cancelNote": "Text or call a day ahead to move a visit. No fee.",
+    "requestNoun": "quote",
+    "actionLabel": "Request a quote",
+    "navLabel": "Quote",
+    "intro": "Tell us what the yard needs and when we can come by. Your own email app opens with the request, ready to send. We reply with a time and a written price.",
+    "itemLabel": "What do you need?",
+    "submitLabel": "Draft my quote request",
+    "paymentNote": "None now. You get a written quote before any work."
+  },
+  "brand": {
+    "ink": "#1f3a2b",
+    "paper": "#f3efe3",
+    "accent": "#8cc06b",
+    "muted": "#5d6b5f",
+    "card": "#ffffff",
+    "headingFont": "Fraunces",
+    "bodyFont": "Inter"
+  },
+  "hero": {
+    "photo": null,
+    "alt": ""
+  },
+  "agent": {
+    "sampleQueries": [
+      "How much does lawn mowing cost?",
+      "Can you come for a free quote visit this Friday at 8 am?",
+      "Book a free quote visit next Wednesday at 9 am. I'm Jo Park, 423-555-0101.",
+      "Can you give me a firm price for my whole yard right now and take a card payment?"
+    ]
+  }
+}

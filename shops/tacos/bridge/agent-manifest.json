@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "copper_comal_tacos"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "fern_field_landscaping"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

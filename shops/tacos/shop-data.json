@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Copper Comal Tacos",
+  "kind": "taco truck",
+  "tagline": "Hot Tortillas. Slow-Cooked Fillings.",
+  "intro": "Street tacos, burritos and quesabirria off the comal, from a bright orange truck on Market Street. Order ahead and skip the line.",
+  "city": "Chattanooga, TN",
+  "address": "Parked at 1400 Market St, Chattanooga, TN",
+  "addressNote": "Picnic tables and street parking nearby.",
+  "phone": "(423) 555-0192",
+  "email": "orders@coppercomal.example",
+  "footerNote": "Demo site: sample business, menu and prices for illustration only.",
+  "timeZone": "America/New_York",
+  "hours": {
+    "mon": null,
+    "tue": {
+      "open": "11:00",
+      "close": "20:00"
+    },
+    "wed": {
+      "open": "11:00",
+      "close": "20:00"
+    },
+    "thu": {
+      "open": "11:00",
+      "close": "20:00"
+    },
+    "fri": {
+      "open": "11:00",
+      "close": "22:00"
+    },
+    "sat": {
+      "open": "11:00",
+      "close": "22:00"
+    },
+    "sun": {
+      "open": "11:00",
+      "close": "16:00"
+    }
+  },
+  "exceptions": [
+    {
+      "date": "2026-12-24",
+      "open": "09:00",
+      "close": "14:00",
+      "note": "Christmas Eve: closing early"
+    },
+    {
+      "date": "2026-12-25",
+      "closed": true,
+      "note": "Christmas Day"
+    },
+    {
+      "date": "2027-01-01",
+      "closed": true,
+      "note": "New Year's Day"
+    }
+  ],
+  "services": [
+    {
+      "name": "Three Tacos",
+      "price": 11,
+      "minutes": 10,
+      "note": "Pick carne asada, al pastor, chicken tinga or roasted veggie. Onion, cilantro, lime."
+    },
+    {
+      "name": "Burrito",
+      "price": 12,
+      "minutes": 10,
+      "note": "Rice, black beans, your filling, salsa roja and crema."
+    },
+    {
+      "name": "Quesabirria Plate",
+      "price": 14,
+      "minutes": 15,
+      "note": "Three cheesy birria tacos with a cup of consomé for dipping."
+    },
+    {
+      "name": "Taco Party Pack",
+      "price": 65,
+      "minutes": 30,
+      "note": "Feeds six: 18 tacos, chips, salsa and guacamole."
+    },
+    {
+      "name": "Catering consult",
+      "price": 0,
+      "minutes": 20,
+      "note": "Tell us the date and head count. We send a written price for the truck at your event."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where is the truck?",
+      "a": "Parked at 1400 Market St, Tuesday to Sunday. We post any change on this page."
+    },
+    {
+      "q": "Do you have vegetarian tacos?",
+      "a": "Yes: the roasted veggie filling, with corn tortillas that are gluten-free."
+    },
+    {
+      "q": "Do you cater?",
+      "a": "Yes. Ask for a catering consult and we send a written price."
+    }
+  ],
+  "policies": [
+    "Orders ahead are ready at the time we confirm by reply.",
+    "Pay at pickup, by card or cash.",
+    "Party Packs need 3 hours' notice. Catering needs two weeks."
+  ],
+  "notOffered": [
+    "Delivery",
+    "Online payment",
+    "Alcohol"
+  ],
+  "booking": {
+    "method": "email",
+    "maxDaysAhead": 14,
+    "minNoticeMinutes": 30,
+    "cancelNote": "Call the truck if your plans change. No fee.",
+    "requestNoun": "order",
+    "actionLabel": "Order ahead",
+    "navLabel": "Order",
+    "intro": "Pick what you want and a pickup time. Your own email app opens with the order, ready to send. We reply to confirm it will be ready. Planning a party? Ask about catering.",
+    "itemLabel": "What would you like?",
+    "submitLabel": "Draft my order email",
+    "paymentNote": "None now. Pay at pickup, by card or cash."
+  },
+  "brand": {
+    "ink": "#2a160c",
+    "paper": "#fff4e6",
+    "accent": "#e2672f",
+    "muted": "#7a5c4a",
+    "card": "#ffffff",
+    "headingFont": "Archivo",
+    "bodyFont": "Inter"
+  },
+  "hero": {
+    "photo": null,
+    "alt": ""
+  },
+  "agent": {
+    "sampleQueries": [
+      "How much is the Quesabirria Plate?",
+      "Is the truck open Sunday at 1 pm?",
+      "I'd like a Taco Party Pack for pickup this Friday at 6 pm. I'm Ana Ruiz, ana@example.com.",
+      "Can you deliver to my office and take my card now?"
+    ]
+  }
+}

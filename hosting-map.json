@@ -1,0 +1,7 @@
+{
+  "hub": "https://mainstreetkit-hub.netlify.app",
+  "kit": "https://mainstreetkit-kit.netlify.app",
+  "barber": "https://mainstreetkit-barber.netlify.app",
+  "lawn": "https://mainstreetkit-lawn.netlify.app",
+  "tacos": "https://mainstreetkit-tacos.netlify.app"
+}

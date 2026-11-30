@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fern_field_landscaping",
+      "front_man": "fern_field_landscaping_assistant",
+      "aliases": [
+        "fern_field_landscaping",
+        "fern_field_landscaping_assistant"
+      ],
+      "url": "fern_field_landscaping"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

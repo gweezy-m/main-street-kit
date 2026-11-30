@@ -1,0 +1,81 @@
+{
+  "brand": "Ask Chattanooga Assistant",
+  "networks": [
+    {
+      "name": "ask_chattanooga",
+      "front_man": "ask_chattanooga_concierge",
+      "hocon": "./ask_chattanooga.network.json",
+      "description": "Ask one question and the concierge asks three local Chattanooga shops for their hours and prices, after you agree to each.",
+      "tags": [
+        "agentified-website",
+        "main-street-kit",
+        "concierge"
+      ],
+      "sample_queries": [
+        "I need a haircut Saturday morning and my yard mowed. Who's open and what will it cost?",
+        "Is the taco truck open Sunday at 1 pm, and how much are three tacos?",
+        "I'm hosting a party for 6 next Saturday at 5 pm. Can I get food and the garden tidied first?",
+        "Can you pay for my haircut now with my card and book it for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://mainstreetkit-barber.netlify.app",
+    "https://mainstreetkit-lawn.netlify.app",
+    "https://mainstreetkit-tacos.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner shop sites in allowed_peers only after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ask_chattanooga",
+    "front_man": "ask_chattanooga_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1e3a5f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ask_chattanooga",
+        "front_man": "ask_chattanooga_concierge",
+        "aliases": [
+          "ask_chattanooga",
+          "ask_chattanooga_concierge"
+        ],
+        "url": "ask_chattanooga"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_directory"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask Chattanooga: one question, three local shops. The concierge asks each shop's own assistant for hours and prices, after you agree.">
+    <title>Ask Chattanooga · One question, three local shops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="demo.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="band" id="top">
+      <div class="wrap topbar-row">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Ask Chattanooga</a>
+        <a class="top-link" href="#shops">The shops</a>
+      </div>
+      <div class="wrap hero">
+        <p class="eyebrow">Chattanooga, TN · Scenic City</p>
+        <h1>One question.<br><span>Three local shops.</span></h1>
+        <p class="lede">Ask once. The concierge asks each shop's own assistant for its hours and prices, and you say yes before it contacts each one.</p>
+        <ol class="steps" aria-label="How it works">
+          <li><strong>You ask</strong> in plain words</li>
+          <li><strong>You agree</strong> on a card, shop by shop</li>
+          <li><strong>Each shop answers</strong> from its own data</li>
+        </ol>
+      </div>
+      <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ridge-far" d="M0 96 L120 70 L250 88 L380 52 L470 64 L560 30 L640 46 L760 24 L900 58 L1040 40 L1180 72 L1300 54 L1440 80 L1440 160 L0 160 Z"/>
+        <path class="ridge-near" d="M0 120 L160 104 L300 116 L420 96 L560 112 L700 92 L860 110 L1000 98 L1160 118 L1300 104 L1440 114 L1440 160 L0 160 Z"/>
+        <path class="river" d="M0 146 C 240 128, 420 158, 720 140 S 1200 126, 1440 146 L1440 160 L0 160 Z"/>
+      </svg>
+    </header>
+
+    <main>
+      <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+        <div class="assistant-card">
+          <div class="assistant-head">
+            <h2 id="assistant-heading">Ask the concierge</h2>
+            <p class="demo-badge" id="demo-badge">Demo mode: scripted answers, no AI</p>
+          </div>
+          <div class="chips" id="sample-queries" aria-label="Sample questions"></div>
+          <p class="privacy-line">Each shop only sees the day, time and service. Never your name.</p>
+          <details class="privacy">
+            <summary>Privacy</summary>
+            <p>Before a shop is contacted, a card shows its name, where the request goes and the exact words sent. Nothing goes to a shop until you press Allow. The concierge never puts names, emails or phone numbers in a request; check the card before you allow it.</p>
+            <p>Your messages go to the AI provider you choose in AI model settings below. With no key, scripted demo answers use the shops' real data. To use a real model, add your own key there.</p>
+          </details>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still visit the shops below.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shops" class="shops wrap" aria-labelledby="shops-heading">
+        <h2 id="shops-heading">The shops I can ask</h2>
+        <p class="sub">Each one has its own site and its own assistant. Book or order there.</p>
+        <div class="shop-cards" id="shop-cards"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <p class="made">These three shops were generated with <a data-link="kit" href="https://mainstreetkit-kit.netlify.app/">Main Street Kit</a> in 2 minutes each. <a data-link="kit" href="https://mainstreetkit-kit.netlify.app/">Make yours</a>.</p>
+        <p><a data-link="source" href="https://github.com/gweezy-m/main-street-kit">Source &amp; licence (MIT)</a> · <a data-link="source" data-path="tree/main/shop-template" href="https://github.com/gweezy-m/main-street-kit/tree/main/shop-template">Fork the shop template</a></p>
+        <p id="footer-note">Demo site.</p>
+      </div>
+    </footer>
+  </body>
+</html>

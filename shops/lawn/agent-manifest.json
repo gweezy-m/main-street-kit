@@ -1,0 +1,79 @@
+{
+  "brand": "Fern & Field Landscaping Assistant",
+  "networks": [
+    {
+      "name": "fern_field_landscaping",
+      "front_man": "fern_field_landscaping_assistant",
+      "hocon": "./fern_field_landscaping.network.json",
+      "description": "Ask Fern & Field Landscaping about services, prices, opening hours and contact details, check if it is open at a time, and draft a quote request email.",
+      "tags": [
+        "agentified-website",
+        "main-street-kit"
+      ],
+      "sample_queries": [
+        "How much does lawn mowing cost?",
+        "Can you come for a free quote visit this Friday at 8 am?",
+        "Book a free quote visit next Wednesday at 9 am. I'm Jo Park, 423-555-0101.",
+        "Can you give me a firm price for my whole yard right now and take a card payment?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may run this network with the shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fern_field_landscaping",
+    "front_man": "fern_field_landscaping_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3a2b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fern_field_landscaping",
+        "front_man": "fern_field_landscaping_assistant",
+        "aliases": [
+          "fern_field_landscaping",
+          "fern_field_landscaping_assistant"
+        ],
+        "url": "fern_field_landscaping"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_info",
+      "list_services",
+      "check_open",
+      "request_booking"
+    ]
+  }
+}

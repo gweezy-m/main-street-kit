@@ -1,0 +1,234 @@
+/* Ask Chattanooga. One style: a river-navy band with a Lookout Mountain ridge, warm
+   paper below, and one accent, amber, for everything you act on. */
+:root {
+  --ink: #142235;
+  --navy: #1b3556;
+  --navy-deep: #10243d;
+  --paper: #f7f3ea;
+  --card: #ffffff;
+  --amber: #f2a541;
+  --amber-ink: #8a4b05;
+  --muted: #5b6676;
+  --line: #e3dccd;
+  --radius: 18px;
+  --heading: "Fraunces", Georgia, serif;
+  --body: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--body); }
+a { color: var(--navy); }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+/* The band: navy sky, ridge, river. */
+.band { position: relative; background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%); color: #fff; overflow: hidden; }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; position: relative; z-index: 1; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.2rem var(--heading); color: #fff; text-decoration: none; }
+.logo-mark { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 50% 62%, var(--amber) 0 42%, transparent 43%), linear-gradient(180deg, transparent 0 60%, #ffffff 61% 66%, transparent 67%); border: 2px solid var(--amber); }
+.top-link { color: #fff; font-weight: 600; text-decoration: none; opacity: .9; }
+.top-link:hover { opacity: 1; text-decoration: underline; }
+.hero { position: relative; z-index: 1; padding: 40px 0 132px; text-align: center; }
+.eyebrow { margin: 0 0 10px; color: var(--amber); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
+.hero h1 { margin: 0; font: 700 clamp(2.2rem, 6.4vw, 4rem)/1.04 var(--heading); }
+.hero h1 span { color: var(--amber); }
+.lede { max-width: 600px; margin: 18px auto 0; color: #d8e1ec; font-size: 1.1rem; }
+.steps { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 7px 16px 7px 7px; font-size: .95rem; color: #e9eef5; }
+.steps li strong { color: #fff; }
+.steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--amber); color: var(--navy-deep); font-weight: 700; font-size: .8rem; }
+.ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 160px; }
+.ridge-far { fill: #2a4a72; }
+.ridge-near { fill: #22406a; }
+.river { fill: var(--paper); }
+
+/* The concierge card overlaps the band, so the assistant is the first thing you see. */
+.assistant { position: relative; z-index: 2; margin-top: -96px; }
+.assistant-card { background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: 24px; box-shadow: 0 24px 48px -28px rgba(16, 36, 61, .55); }
+.assistant-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.assistant-head h2 { margin: 0; font: 700 1.6rem var(--heading); }
+.demo-badge { margin: 0; padding: 4px 12px; border-radius: 999px; background: #fdf1de; color: var(--amber-ink); font-weight: 600; font-size: .85rem; }
+html:not([data-demo="on"]) .demo-badge { display: none; }
+.sub { margin: 8px 0 0; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; }
+.chip { font: 500 .92rem var(--body); text-align: left; color: var(--navy); background: #f1f4f8; border: 1px solid #d7e0ea; border-radius: 14px; padding: 9px 14px; cursor: pointer; }
+.chip:hover { border-color: var(--amber); background: #fff8ec; }
+.chip:focus-visible, .privacy summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.privacy-line { margin: 6px 0 0; font-size: .9rem; color: var(--ink); font-weight: 500; }
+.privacy { margin: 2px 0 0; font-size: .85rem; color: var(--muted); }
+.privacy summary { cursor: pointer; color: var(--navy); font-weight: 600; width: fit-content; }
+.privacy p { margin: 6px 0; max-width: 760px; }
+#assistant-status { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+
+.shops { padding: 56px 0 24px; }
+.shops h2 { margin: 0; font: 700 1.8rem var(--heading); }
+.shop-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.shop-card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px; overflow: hidden; }
+.shop-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--navy); }
+.shop-kind { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.shop-card h3 { margin: 6px 0 8px; font: 700 1.3rem var(--heading); }
+.shop-blurb { margin: 0 0 16px; flex: 1; }
+.shop-link { align-self: flex-start; font-weight: 600; color: var(--navy-deep); background: var(--amber); border-radius: 999px; padding: 9px 16px; text-decoration: none; }
+.shop-link:hover { background: #f5b660; }
+
+.footer { margin-top: 40px; padding: 28px 0 40px; background: var(--navy-deep); color: #c9d4e1; font-size: .92rem; }
+.footer a { color: var(--amber); font-weight: 600; }
+.footer p { margin: 6px 0; }
+.footer .made { color: #fff; font-size: 1rem; }
+
+@media (max-width: 760px) {
+  .hero { padding: 24px 0 112px; }
+  .steps { flex-direction: column; align-items: stretch; }
+  .steps li { text-align: left; border-radius: 14px; }
+  .assistant { margin-top: -80px; }
+  .assistant-card { padding: 16px; border-radius: var(--radius); }
+  .shop-cards { grid-template-columns: 1fr; }
+}
+
+/* ---- Assistant: the skill's templates/assistant.css, with the hub's colours. */
+/* The band sets the assistant's top margin. */
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: "Inter", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #16263b;
+  --ns-primary: #1b3556;
+  --ns-accent: #8a4b05;
+  --ns-border: #e3dccd;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f4efe4;
+  --ns-muted: #5b6676;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+/* About the whole window on a desktop (never under 70vh), so a whole demo, consent cards and result card, fits in one frame. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: max(70vh, min(100vh - 96px, 900px)); min-height: 560px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+
+/* ---- The hub's own chat chrome, through CSS only (runtime/ is not edited). */
+/* Demo mode: our badge says it plainly, so the runtime's mock badge and the developer
+   trace toggle stay out of the way. */
+html[data-demo="on"] #agent-app .ns-llmbadge.mock,
+html[data-demo="on"] #agent-app .ns-devtoggle { display: none; }
+#agent-app .ns-breadcrumb { display: none; }
+/* The "website actions" row reads as the chat's header, so a scrolled bubble never
+   looks cut under it. */
+#agent-app .ns-action-status { border-bottom: 1px solid var(--line); background: #faf7f1; border-radius: 12px 12px 0 0; }
+#agent-app .ns-msgs { padding-top: 16px; }
+/* Agent names wrap instead of being cut, and the raw network paths stay hidden: the
+   consent card still shows each shop's host. */
+#agent-app .ns-anode .ns-aname { white-space: normal; overflow: visible; text-overflow: clip; }
+#agent-app .ns-anode .ns-aaddr { display: none; }
+/* The consent card is the moment that matters: a strong navy card, amber Allow. */
+#agent-app .ns-msg.ns-consent { background: var(--navy); color: #fff; border: 0; border-left: 6px solid var(--amber); border-radius: 16px; padding: 16px 18px; max-width: 100%; box-shadow: 0 16px 32px -18px rgba(16, 36, 61, .7); }
+#agent-app .ns-consent-title { font-size: 16px; color: #fff; margin-bottom: 4px; }
+#agent-app .ns-consent-title b { color: var(--amber); }
+#agent-app .ns-consent-sub { color: #b9c7d8; font-size: 12.5px; }
+#agent-app .ns-consent-req { color: #fff; background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 8px 10px; font-size: 14px; margin: 8px 0 12px; }
+#agent-app .ns-consent-actions button { font-size: 14px; padding: 9px 16px; border-radius: 999px; }
+#agent-app .ns-consent-actions button[data-d="allow"] { background: var(--amber); color: var(--navy-deep); }
+#agent-app .ns-consent-actions button[data-d="always"] { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .55); }
+#agent-app .ns-consent-actions button.ghost { background: transparent; color: #d7e0ea; border: 1px solid rgba(255, 255, 255, .3); }
+#agent-app .ns-consent-actions button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#agent-app .ns-consent-done { color: var(--amber); }
+#agent-app .ns-consent-title:focus { outline: none; }
+/* The combined result card at the end of an answer: the payoff, in one table. */
+#agent-app .ns-presentation .ns-widget { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--amber); border-radius: 14px; box-shadow: 0 14px 28px -20px rgba(16, 36, 61, .6); }
+#agent-app .ns-presentation table { font-size: 14px; }
+#agent-app .ns-presentation th { color: var(--muted); font-weight: 600; }
+#agent-app .ns-presentation td:first-child, #agent-app .ns-presentation td:last-child { font-weight: 700; color: var(--ink); }
+/* On a phone the chat grows with the page instead of scrolling inside a box, so no
+   bubble is ever cut under the "website action" row. The consent card takes focus, so
+   the page scrolls to it. */
+@media (max-width: 760px) {
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: auto; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { height: auto; min-height: 0; }
+  #agent-app .ns-msgs { overflow: visible; flex: none; }
+}
+/* Once answered, a consent card shrinks to who, where and the answer, so the whole
+   demo stays in view; the request text was shown while the visitor decided. */
+#agent-app .ns-msg.ns-consent:not(:has(.ns-consent-actions)) { padding: 10px 16px; }
+#agent-app .ns-msg.ns-consent:not(:has(.ns-consent-actions)) .ns-consent-req { display: none; }
+#agent-app .ns-msg.ns-consent:not(:has(.ns-consent-actions)) .ns-consent-title { font-size: 14px; display: inline; }
+#agent-app .ns-msg.ns-consent:not(:has(.ns-consent-actions)) .ns-consent-sub { display: inline; margin-left: 8px; }
+#agent-app .ns-msg.ns-consent:not(:has(.ns-consent-actions)) .ns-consent-done { display: inline; margin-left: 10px; }
+/* The notes sit under the table as one card. */
+#agent-app .ns-presentation .ns-widget + .ns-widget { border-top: 0; margin-top: -10px; border-radius: 0 0 14px 14px; box-shadow: none; padding-top: 4px; }
+#agent-app .ns-presentation .ns-widget:has(+ .ns-widget) { border-radius: 14px 14px 0 0; border-bottom: 0; box-shadow: none; }
+#agent-app .ns-presentation .ns-widget ul { margin: 4px 0 8px; padding-left: 18px; }

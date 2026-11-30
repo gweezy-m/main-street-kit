@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "copper_comal_tacos",
+      "front_man": "copper_comal_tacos_assistant",
+      "aliases": [
+        "copper_comal_tacos",
+        "copper_comal_tacos_assistant"
+      ],
+      "url": "copper_comal_tacos"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

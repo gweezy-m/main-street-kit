@@ -1,0 +1,79 @@
+{
+  "brand": "Copper Comal Tacos Assistant",
+  "networks": [
+    {
+      "name": "copper_comal_tacos",
+      "front_man": "copper_comal_tacos_assistant",
+      "hocon": "./copper_comal_tacos.network.json",
+      "description": "Ask Copper Comal Tacos about services, prices, opening hours and contact details, check if it is open at a time, and draft a order request email.",
+      "tags": [
+        "agentified-website",
+        "main-street-kit"
+      ],
+      "sample_queries": [
+        "How much is the Quesabirria Plate?",
+        "Is the truck open Sunday at 1 pm?",
+        "I'd like a Taco Party Pack for pickup this Friday at 6 pm. I'm Ana Ruiz, ana@example.com.",
+        "Can you deliver to my office and take my card now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may run this network with the shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "copper_comal_tacos",
+    "front_man": "copper_comal_tacos_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2a160c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "copper_comal_tacos",
+        "front_man": "copper_comal_tacos_assistant",
+        "aliases": [
+          "copper_comal_tacos",
+          "copper_comal_tacos_assistant"
+        ],
+        "url": "copper_comal_tacos"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_info",
+      "list_services",
+      "check_open",
+      "request_booking"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "brand": "Riverside Barber Co. Assistant",
+  "networks": [
+    {
+      "name": "riverside_barber_co",
+      "front_man": "riverside_barber_co_assistant",
+      "hocon": "./riverside_barber_co.network.json",
+      "description": "Ask Riverside Barber Co. about services, prices, opening hours and contact details, check if it is open at a time, and draft a booking request email.",
+      "tags": [
+        "agentified-website",
+        "main-street-kit"
+      ],
+      "sample_queries": [
+        "How much is a skin fade, and how long does it take?",
+        "Are you open this Saturday at 4:30 pm for a haircut?",
+        "I'd like a beard trim next Tuesday at 10 am. I'm Sam Lee, sam@example.com.",
+        "Can I pay a deposit online and see which barber is free right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may run this network with the shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "riverside_barber_co",
+    "front_man": "riverside_barber_co_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#141414"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "riverside_barber_co",
+        "front_man": "riverside_barber_co_assistant",
+        "aliases": [
+          "riverside_barber_co",
+          "riverside_barber_co_assistant"
+        ],
+        "url": "riverside_barber_co"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_info",
+      "list_services",
+      "check_open",
+      "request_booking"
+    ]
+  }
+}

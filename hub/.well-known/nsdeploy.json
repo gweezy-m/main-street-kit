@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ask_chattanooga",
+      "front_man": "ask_chattanooga_concierge",
+      "aliases": [
+        "ask_chattanooga",
+        "ask_chattanooga_concierge"
+      ],
+      "url": "ask_chattanooga"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

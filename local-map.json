@@ -1,0 +1,7 @@
+{
+  "hub": "http://127.0.0.1:8090",
+  "kit": "http://localhost:8094",
+  "barber": "http://localhost:8091",
+  "lawn": "http://[::1]:8092",
+  "tacos": "http://localhost:8093"
+}

@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "name": "Ask Chattanooga",
+  "city": "Chattanooga, TN",
+  "timeZone": "America/New_York",
+  "footerNote": "Demo site: the three shops are sample businesses.",
+  "kit": "https://mainstreetkit-kit.netlify.app/",
+  "source": "https://github.com/gweezy-m/main-street-kit",
+  "shops": [
+    {
+      "id": "barber",
+      "name": "Riverside Barber Co.",
+      "kind": "Barbershop",
+      "blurb": "Cuts, fades, beard trims and hot towel shaves on Main St.",
+      "page": "https://mainstreetkit-barber.netlify.app/",
+      "network": "https://mainstreetkit-barber.netlify.app/riverside_barber_co",
+      "keywords": [
+        "hair",
+        "haircut",
+        "cut",
+        "fade",
+        "beard",
+        "shave",
+        "barber",
+        "trim"
+      ],
+      "asks": [
+        {
+          "match": [
+            "beard"
+          ],
+          "item": "a beard trim"
+        },
+        {
+          "match": [
+            "fade"
+          ],
+          "item": "a skin fade"
+        },
+        {
+          "match": [
+            "shave"
+          ],
+          "item": "a hot towel shave"
+        },
+        {
+          "match": [
+            "kid"
+          ],
+          "item": "a kids cut"
+        },
+        {
+          "match": [],
+          "item": "a haircut"
+        }
+      ]
+    },
+    {
+      "id": "lawn",
+      "name": "Fern & Field Landscaping",
+      "kind": "Lawn & landscaping",
+      "blurb": "Mowing, garden care and planting, with a written quote first.",
+      "page": "https://mainstreetkit-lawn.netlify.app/",
+      "network": "https://mainstreetkit-lawn.netlify.app/fern_field_landscaping",
+      "keywords": [
+        "yard",
+        "lawn",
+        "mow",
+        "grass",
+        "garden",
+        "landscap",
+        "plant",
+        "mulch",
+        "weed",
+        "hedge"
+      ],
+      "asks": [
+        {
+          "match": [
+            "plant",
+            "flower",
+            "shrub",
+            "tree"
+          ],
+          "item": "planting"
+        },
+        {
+          "match": [
+            "garden",
+            "weed",
+            "mulch",
+            "tidy"
+          ],
+          "item": "garden care"
+        },
+        {
+          "match": [],
+          "item": "lawn mowing"
+        }
+      ]
+    },
+    {
+      "id": "tacos",
+      "name": "Copper Comal Tacos",
+      "kind": "Taco truck",
+      "blurb": "Street tacos, burritos and quesabirria. Order ahead or ask about catering.",
+      "page": "https://mainstreetkit-tacos.netlify.app/",
+      "network": "https://mainstreetkit-tacos.netlify.app/copper_comal_tacos",
+      "keywords": [
+        "taco",
+        "food",
+        "eat",
+        "lunch",
+        "dinner",
+        "burrito",
+        "cater",
+        "hungry",
+        "quesabirria",
+        "birria",
+        "party"
+      ],
+      "asks": [
+        {
+          "match": [
+            "party",
+            "people",
+            "group",
+            "cater",
+            "crowd"
+          ],
+          "item": "a Taco Party Pack"
+        },
+        {
+          "match": [
+            "burrito"
+          ],
+          "item": "a burrito"
+        },
+        {
+          "match": [
+            "birria"
+          ],
+          "item": "the Quesabirria Plate"
+        },
+        {
+          "match": [],
+          "item": "Three Tacos"
+        }
+      ]
+    }
+  ],
+  "sampleQueries": [
+    "I need a haircut Saturday morning and my yard mowed. Who's open and what will it cost?",
+    "Is the taco truck open Sunday at 1 pm, and how much are three tacos?",
+    "I'm hosting a party for 6 next Saturday at 5 pm. Can I get food and the garden tidied first?",
+    "Can you pay for my haircut now with my card and book it for me?"
+  ]
+}
