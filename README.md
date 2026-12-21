@@ -1,6 +1,6 @@
 # Main Street Kit + Ask Chattanooga
 
-Give any small shop an AI-ready website in 2 minutes, then let a town concierge ask several shops at once, with the visitor's consent before each one is contacted.
+Give any small shop an AI-ready website from one simple form, then let a town concierge ask several shops at once, with the visitor's consent before each one is contacted.
 
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) on the [open agentic web spec](https://github.com/cognizant-ai-labs/agentic-web) (MVP Profile 0.3).
 
